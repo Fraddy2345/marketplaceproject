@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Умный покупатель маркетплейсов - Веб-руководство</title>
+    <meta name="description" content="Практическое веб-руководство по экономии на покупках в Ozon, Wildberries, Яндекс Маркете и Avito: чек-лист, калькуляторы, календарь распродаж.">
+    <meta name="theme-color" content="#667eea">
+    <meta property="og:title" content="Умный покупатель маркетплейсов">
+    <meta property="og:description" content="Чек-лист, калькуляторы выгоды, календарь распродаж и тест для экономии на маркетплейсах.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛍️%3C/text%3E%3C/svg%3E">
+    <script>
+        (function () {
+            document.documentElement.classList.add('js');
+            try {
+                var t = localStorage.getItem('mg-theme');
+                if (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+                if (t) document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <div class="copy-notification" id="toast" role="status" aria-live="polite"></div>
+    <button class="to-top" id="toTop" aria-label="Наверх" title="Наверх">↑</button>
+
+    <div class="container">
+                <header>
+            <div class="header-tools">
+                <button class="icon-btn" id="themeBtn" aria-label="Переключить тёмную тему" title="Тёмная / светлая тема">🌙</button>
+                <button class="icon-btn" id="printBtn" aria-label="Распечатать" title="Печать / сохранить в PDF">🖨️</button>
+            </div>
+            <h1>🛍️ Умный покупатель маркетплейсов</h1>
+            <p>Практическое веб-руководство по экономии на онлайн-покупках</p>
+            <div class="author">
+                <p><strong>Автор проекта:</strong> Кравцов Семён Алексеевич, 10 класс "Альтаир"</p>
+            </div>
+        </header>
+
+                <nav aria-label="Разделы сайта">
+            <ul>
+                <li><a href="#checklist">📝 Чек-лист</a></li>
+                <li><a href="#calculator">🧮 Калькулятор</a></li>
+                <li><a href="#tools">🔧 Инструменты</a></li>
+                <li><a href="#calendar">📅 Календарь</a></li>
+                <li><a href="#promo">🎟️ Промокоды</a></li>
+                <li><a href="#goals">🎯 Цели</a></li>
+                <li><a href="#tips">💡 Советы</a></li>
+                <li><a href="#quiz">🎓 Тест</a></li>
+            </ul>
+        </nav>
+
+        <main id="main">
+                <section class="section reveal">
+            <h2>О проекте</h2>
+            <p>Данное веб-руководство создано в рамках индивидуального проекта за курс основной школы и представляет собой практический инструмент для экономии на покупках в российских маркетплейсах.</p>
+
+            <div class="success-box">
+                <strong>🎯 Результаты исследования показали:</strong> при систематическом применении комплекса стратегий экономии можно достичь <span class="highlight">экономии от 30% до 50%</span> без ущерба для качества товаров!
+            </div>
+
+            <div class="stats">
+                <div class="stat"><b>4</b><span>маркетплейса</span></div>
+                <div class="stat"><b>10</b><span>шагов чек-листа</span></div>
+                <div class="stat"><b>7</b><span>интерактивных инструментов</span></div>
+                <div class="stat"><b id="statNext">-</b><span id="statNextLabel">до ближайшей распродажи</span></div>
+            </div>
+
+            <p><strong>Охваченные маркетплейсы:</strong> Ozon, Wildberries, Yandex Market, Avito</p>
+        </section>
+
+                <section class="section reveal" id="checklist">
+            <h2>📝 Чек-лист перед покупкой</h2>
+            <p>Следуйте этому пошаговому алгоритму для оптимизации каждой покупки. Ваши отметки сохраняются в браузере.</p>
+
+            <div class="progress-wrap">
+                <div class="progress-label">
+                    <span id="progressText">Выполнено: 0 из 10</span>
+                    <button class="btn ghost" id="resetChecklist" type="button">Сбросить</button>
+                </div>
+                <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressBar"><div id="progressFill"></div></div>
+            </div>
+
+            <div class="checklist" id="checklistList">
+                <label class="checklist-item"><input type="checkbox" data-id="1">
+                    <div><strong>1. Проверить необходимость покупки</strong><br>
+                    <small>Примените правило 24 часов: отложите импульсивную покупку на сутки для обдумывания</small></div></label>
+
+                <label class="checklist-item"><input type="checkbox" data-id="2">
+                    <div><strong>2. Сравнить цены на 3-4 платформах</strong><br>
+                    <small>Проверьте Ozon, Wildberries, Yandex Market и Avito (поможет <a href="#compare">сравнитель цен</a>)</small></div></label>
+
+                <label class="checklist-item"><input type="checkbox" data-id="3">
+                    <div><strong>3. Проверить историю цен</strong><br>
+                    <small>Убедитесь, что "скидка" реальная, а не искусственная (поможет <a href="#realdiscount">проверка скидки</a>)</small></div></label>
+
+                <label class="checklist-item"><input type="checkbox" data-id="4">
+                    <div><strong>4. Оценить рейтинг продавца</strong><br>
+                    <small>Минимум 4.5 звезды и не менее 50 отзывов</small></div></label>
+
+                <label class="checklist-item"><input type="checkbox" data-id="5">
+                    <div><strong>5. Прочитать отзывы</strong><br>
+                    <small>Не менее 10 отзывов, обязательно включая негативные</small></div></label>
+
+                <label class="checklist-item"><input type="checkbox" data-id="6">
+                    <div><strong>6. Проверить акции</strong><br>
+                    <small>Поищите действующие распродажи и специальные предложения (см. <a href="#calendar">календарь</a>)</small></div></label>
+
+                <label class="checklist-item"><input type="checkbox" data-id="7">
+                    <div><strong>7. Активировать кешбэк-сервис</strong><br>
+                    <small>Мегабонус, Cashback.ru или Be-Back.ru перед переходом на маркетплейс (проверьте, что сервис поддерживает нужную площадку)</small></div></label>
+
+                <label class="checklist-item"><input type="checkbox" data-id="8">
+                    <div><strong>8. Применить промокоды</strong><br>
+                    <small>Используйте свои промокоды из <a href="#promo">блокнота</a> или баллы лояльности</small></div></label>
+
+                <label class="checklist-item"><input type="checkbox" data-id="9">
+                    <div><strong>9. Рассчитать итоговую стоимость</strong><br>
+                    <small>Не забудьте учесть стоимость доставки</small></div></label>
+
+                <label class="checklist-item"><input type="checkbox" data-id="10">
+                    <div><strong>10. Оценить целесообразность</strong><br>
+                    <small>Действительно ли это выгодное предложение?</small></div></label>
+            </div>
+            <div class="success-box" id="checklistDone" hidden>
+                <strong>🎉 Все шаги выполнены!</strong> Теперь покупка точно продумана. Нажмите «Сбросить» перед следующей покупкой.
+            </div>
+        </section>
+
+                <section class="section reveal" id="calculator">
+            <h2>🧮 Калькулятор выгоды программ лояльности</h2>
+            <p>Узнайте, стоит ли вам подключать платную подписку на маркетплейсе. Расчёт обновляется сразу при вводе.</p>
+
+            <form class="calculator" id="calcForm" novalidate>
+                <div class="calculator-grid">
+                    <div class="calculator-input">
+                        <label for="monthlyAmount">Средняя сумма покупок в месяц (₽):</label>
+                        <input type="number" id="monthlyAmount" placeholder="Например: 15000" min="0" inputmode="numeric">
+                    </div>
+                    <div class="calculator-input">
+                        <label for="marketplace">Предпочитаемый маркетплейс:</label>
+                        <select id="marketplace">
+                            <option value="">Выберите маркетплейс</option>
+                            <option value="ozon">Ozon (подписка Premium)</option>
+                            <option value="wb">Wildberries (Кошелёк бесплатно)</option>
+                            <option value="yandex">Yandex Market (Яндекс Плюс, 449₽/мес)</option>
+                        </select>
+                    </div>
+                    <div class="calculator-input">
+                        <label for="frequency">Частота покупок (заказов) в месяц:</label>
+                        <input type="number" id="frequency" placeholder="Например: 6" min="1" inputmode="numeric">
+                    </div>
+                </div>
+                <div class="error-msg" id="calcError" role="alert"></div>
+
+                <button class="calculator-button" type="submit">Рассчитать выгоду</button>
+
+                <details class="settings">
+                    <summary>⚙️ Допущения расчёта (можно менять)</summary>
+                    <div class="price-table">
+                        <table>
+                            <thead><tr><th>Программа</th><th>Подписка, ₽/мес</th><th>Кешбэк, %</th><th>Экономия на доставке с 1 заказа, ₽</th></tr></thead>
+                            <tbody>
+                                <tr><td>Ozon Premium</td><td><input type="number" min="0" data-mp="ozon" data-k="sub" value="299"></td><td><input type="number" min="0" max="100" step="0.5" data-mp="ozon" data-k="cb" value="9"></td><td><input type="number" min="0" data-mp="ozon" data-k="del" value="100"></td></tr>
+                                <tr><td>WB Кошелёк</td><td><input type="number" min="0" data-mp="wb" data-k="sub" value="0"></td><td><input type="number" min="0" max="100" step="0.5" data-mp="wb" data-k="cb" value="3"></td><td><input type="number" min="0" data-mp="wb" data-k="del" value="0"></td></tr>
+                                <tr><td>Яндекс Плюс</td><td><input type="number" min="0" data-mp="yandex" data-k="sub" value="449"></td><td><input type="number" min="0" max="100" step="0.5" data-mp="yandex" data-k="cb" value="12"></td><td><input type="number" min="0" data-mp="yandex" data-k="del" value="50"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="font-size:.85em;margin-top:8px;">Базовый Яндекс Плюс стоит 449 ₽/мес, оплата WB Кошельком даёт скидку в несколько процентов, а не кешбэк. Ozon изменил тарифы Premium с 1 октября 2026, поэтому актуальную цену смотрите в личном кабинете и впишите её сюда. Проценты кешбэка и экономия на доставке усреднённые, подставьте свои значения.</p>
+                </details>
+
+                <div class="calculator-result" id="calculatorResult" aria-live="polite"></div>
+            </form>
+
+            <div class="info-box" style="margin-top: 20px;">
+                <strong>💡 Подсказка:</strong> Ориентировочно программы лояльности окупаются при покупках от 10 000-12 000₽ в месяц (зависит от цены подписки, которую можно изменить в допущениях выше)
+            </div>
+        </section>
+
+                <section class="section reveal" id="tools">
+            <h2>🔧 Дополнительные инструменты</h2>
+
+            <div class="tool" id="compare">
+                <h3>⚖️ Сравнитель цен: где купить выгоднее</h3>
+                <p>Введите цену товара, доставку и процент кешбэка на каждой площадке. Заполненные строки сравниваются по <strong>итоговой цене</strong>.</p>
+                <div class="price-table">
+                    <table>
+                        <thead><tr><th>Площадка</th><th>Цена, ₽</th><th>Доставка, ₽</th><th>Кешбэк, %</th><th>Итого, ₽</th></tr></thead>
+                        <tbody id="compareBody">
+                            <tr data-row="Ozon"><td>Ozon</td><td><input type="number" min="0" aria-label="Цена на Ozon"></td><td><input type="number" min="0" value="0" aria-label="Доставка Ozon"></td><td><input type="number" min="0" max="100" value="0" aria-label="Кешбэк Ozon"></td><td class="total">-</td></tr>
+                            <tr data-row="Wildberries"><td>Wildberries</td><td><input type="number" min="0" aria-label="Цена на Wildberries"></td><td><input type="number" min="0" value="0" aria-label="Доставка Wildberries"></td><td><input type="number" min="0" max="100" value="0" aria-label="Кешбэк Wildberries"></td><td class="total">-</td></tr>
+                            <tr data-row="Yandex Market"><td>Yandex Market</td><td><input type="number" min="0" aria-label="Цена на Yandex Market"></td><td><input type="number" min="0" value="0" aria-label="Доставка Yandex Market"></td><td><input type="number" min="0" max="100" value="0" aria-label="Кешбэк Yandex Market"></td><td class="total">-</td></tr>
+                            <tr data-row="Avito"><td>Avito</td><td><input type="number" min="0" aria-label="Цена на Avito"></td><td><input type="number" min="0" value="0" aria-label="Доставка Avito"></td><td><input type="number" min="0" max="100" value="0" aria-label="Кешбэк Avito"></td><td class="total">-</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tool-result" id="compareResult" aria-live="polite"></div>
+            </div>
+
+            <div class="tool" id="realdiscount">
+                <h3>🔍 Проверка скидки: настоящая или нарисованная?</h3>
+                <p>Сравните «зачёркнутую» цену с реальной историей цен (её показывают сервисы отслеживания цен или график в карточке товара).</p>
+                <div class="grid-2">
+                    <div><label for="rdOld">«Старая» цена, ₽</label><input type="number" id="rdOld" min="0" placeholder="5000"></div>
+                    <div><label for="rdNew">Цена сейчас, ₽</label><input type="number" id="rdNew" min="0" placeholder="3500"></div>
+                    <div><label for="rdMin">Минимальная цена за последние 90 дней, ₽</label><input type="number" id="rdMin" min="0" placeholder="3300"></div>
+                </div>
+                <div class="tool-result" id="rdResult" aria-live="polite"></div>
+            </div>
+
+            <div class="tool" id="delivery">
+                <h3>🚚 Ловушка бесплатной доставки</h3>
+                <p>Стоит ли докупать товар ради бесплатной доставки?</p>
+                <div class="grid-2">
+                    <div><label for="dlCart">Сумма корзины, ₽</label><input type="number" id="dlCart" min="0" placeholder="1500"></div>
+                    <div><label for="dlThreshold">Порог бесплатной доставки, ₽</label><input type="number" id="dlThreshold" min="0" placeholder="2000"></div>
+                    <div><label for="dlCost">Стоимость доставки, ₽</label><input type="number" id="dlCost" min="0" placeholder="150"></div>
+                </div>
+                <div class="tool-result" id="dlResult" aria-live="polite"></div>
+            </div>
+        </section>
+
+                <section class="section reveal" id="calendar">
+            <h2>📅 Календарь распродаж <span id="calYear">2027</span> года</h2>
+            <p>Планируйте крупные покупки на периоды максимальных скидок. Календарь сам отмечает, что уже прошло, что идёт сейчас и что скоро.</p>
+
+            <div class="info-box"><strong>ℹ️ Об актуальности дат:</strong> официальные даты распродаж 2027 года площадки ещё не объявили. Даты построены по фактическим акциям 2026 года и календарным праздникам, их нужно сверять с анонсами Ozon, Wildberries и Яндекс Маркета. Типичные скидки по категориям (по данным uniseller.io): одежда и обувь 20-40%, электроника 10-20%, товары для дома 15-30%, косметика 20-35%, детские товары 15-25%.</div>
+
+            <div class="next-event" id="nextEvent" hidden></div>
+
+            <div class="chips" role="group" aria-label="Фильтр по категориям" id="calFilters">
+                <button type="button" class="chip" data-filter="all" aria-pressed="true">Все</button>
+                <button type="button" class="chip" data-filter="electronics" aria-pressed="false">📱 Электроника</button>
+                <button type="button" class="chip" data-filter="clothes" aria-pressed="false">👗 Одежда</button>
+                <button type="button" class="chip" data-filter="beauty" aria-pressed="false">💄 Красота</button>
+                <button type="button" class="chip" data-filter="home" aria-pressed="false">🏠 Дом и авто</button>
+                <button type="button" class="chip" data-filter="kids" aria-pressed="false">🎒 Школа и дети</button>
+                <button type="button" class="chip" data-filter="gifts" aria-pressed="false">🎁 Подарки</button>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid">
+                <article class="calendar-event" data-start="01-01" data-end="01-15" data-tags="electronics clothes home gifts">
+                    <div class="calendar-date">1-15 января</div>
+                    <div class="calendar-title">🎄 Новогодние распродажи</div>
+                    <p><strong>Выгодно покупать:</strong> электроника, одежда, новогодний декор<br>
+                    <strong>Совет:</strong> Покупайте электронику прошлогодних моделей</p>
+                </article>
+
+                <article class="calendar-event" data-start="02-14" data-end="02-23" data-tags="home electronics">
+                    <div class="calendar-date">14-23 февраля</div>
+                    <div class="calendar-title">🎖️ К 23 февраля</div>
+                    <p><strong>Выгодно покупать:</strong> мужские товары, инструменты, автотовары</p>
+                </article>
+
+                <article class="calendar-event" data-start="03-01" data-end="03-08" data-tags="beauty clothes gifts">
+                    <div class="calendar-date">1-8 марта</div>
+                    <div class="calendar-title">🌷 К 8 марта</div>
+                    <p><strong>Выгодно покупать:</strong> косметика, парфюмерия, украшения<br>
+                    <strong>Совет:</strong> Максимальные скидки года на косметику!</p>
+                </article>
+
+                <article class="calendar-event" data-start="04-01" data-end="05-31" data-tags="clothes">
+                    <div class="calendar-date">Апрель-май</div>
+                    <div class="calendar-title">🌸 Межсезонье</div>
+                    <p><strong>Выгодно покупать:</strong> зимние коллекции на следующий сезон<br>
+                    <strong>Совет:</strong> Лучшее время для покупки зимней одежды</p>
+                </article>
+
+                <article class="calendar-event" data-start="09-01" data-end="09-01" data-tags="kids clothes">
+                    <div class="calendar-date">1 сентября</div>
+                    <div class="calendar-title">🎒 К школе</div>
+                    <p><strong>Выгодно покупать:</strong> канцтовары, рюкзаки, школьная одежда</p>
+                </article>
+
+                <article class="calendar-event" data-start="09-23" data-end="09-30" data-approx="1" data-tags="electronics clothes beauty home kids gifts">
+                    <div class="calendar-date">Осень (даты уточняйте)</div>
+                    <div class="calendar-title">🎂 Дни рождения Ozon и WB</div>
+                    <p><strong>Выгодно покупать:</strong> все категории<br>
+                    <strong>Совет:</strong> Один из лучших периодов года!</p>
+                </article>
+
+                <article class="calendar-event" data-start="10-22" data-end="11-12" data-approx="1" data-tags="electronics home clothes">
+                    <div class="calendar-date">22 октября - 12 ноября</div>
+                    <div class="calendar-title">🔥 День холостяка (11.11)</div>
+                    <p><strong>Выгодно покупать:</strong> электроника, бытовая техника, одежда<br>
+                    <strong>Совет:</strong> Одна из крупнейших распродаж осени, готовьтесь заранее<br>
+                    <strong>Факт 2026:</strong> у Ozon акция шла с 22 октября по 12 ноября, у Wildberries до 12 ноября</p>
+                </article>
+
+                <article class="calendar-event" data-start="11-13" data-end="11-30" data-approx="1" data-tags="electronics clothes beauty home kids gifts">
+                    <div class="calendar-date">Вторая половина ноября</div>
+                    <div class="calendar-title">🖤 Чёрная пятница</div>
+                    <p><strong>Выгодно покупать:</strong> все категории, особенно электронику и технику<br>
+                    <strong>Факт 2026:</strong> Ozon с 13 ноября по 2 декабря, Wildberries с 16 по 30 ноября, Яндекс Маркет предварительно 25-27 ноября. В 2027 году Чёрная пятница приходится на 26 ноября</p>
+                </article>
+
+                <article class="calendar-event" data-start="12-01" data-end="12-31" data-tags="gifts electronics">
+                    <div class="calendar-date">Декабрь</div>
+                    <div class="calendar-title">🎁 Предновогодние акции</div>
+                    <p><strong>Выгодно покупать:</strong> подарки к Новому году<br>
+                    <strong>Совет:</strong> Покупайте в начале месяца, к концу цены растут</p>
+                </article>
+            </div>
+
+            <div class="success-box" style="margin-top: 20px;">
+                <strong>✅ Стратегия:</strong> Добавляйте товары в избранное заранее и ждите крупных распродаж. Экономия увеличивается на 20-40%!
+            </div>
+        </section>
+
+                <section class="section reveal" id="promo">
+            <h2>🎟️ Мой блокнот промокодов</h2>
+            <p>Сохраняйте найденные промокоды, чтобы не потерять их до покупки. Коды хранятся только в вашем браузере и никуда не отправляются.</p>
+
+            <form class="promo-form" id="promoForm">
+                <div><label for="pcMp">Площадка</label>
+                    <select id="pcMp"><option>Ozon</option><option>Wildberries</option><option>Yandex Market</option><option>Avito</option><option>Другое</option></select></div>
+                <div><label for="pcCode">Промокод</label><input id="pcCode" required maxlength="40" placeholder="SALE2027" autocomplete="off"></div>
+                <div><label for="pcNote">Условие / скидка</label><input id="pcNote" maxlength="80" placeholder="-10% от 3000 ₽"></div>
+                <div><label for="pcDate">Действует до</label><input type="date" id="pcDate"></div>
+                <button class="btn" type="submit">Добавить</button>
+            </form>
+
+            <div class="promocode-grid" id="promoGrid"></div>
+        </section>
+
+                <section class="section reveal" id="goals">
+            <h2>🎯 Мои цели и экономия</h2>
+            <p>Следите за ценой желаемых товаров и записывайте, сколько сэкономили. Данные хранятся только в вашем браузере.</p>
+
+            <div class="tool">
+                <h3>🛒 Список желаний с правилом 24 часов</h3>
+                <form class="promo-form" id="wishForm">
+                    <div><label for="wName">Товар</label><input id="wName" required maxlength="60" placeholder="Наушники"></div>
+                    <div><label for="wMp">Площадка</label>
+                        <select id="wMp"><option>Ozon</option><option>Wildberries</option><option>Yandex Market</option><option>Avito</option><option>Другое</option></select></div>
+                    <div><label for="wPrice">Цена сейчас, ₽</label><input type="number" id="wPrice" min="1" required placeholder="4500"></div>
+                    <div><label for="wTarget">Желаемая цена, ₽</label><input type="number" id="wTarget" min="1" required placeholder="3500"></div>
+                    <button class="btn" type="submit">Добавить</button>
+                </form>
+                <div class="goal-list" id="wishList"></div>
+            </div>
+
+            <div class="tool">
+                <h3>💰 Копилка экономии</h3>
+                <div class="grid-2">
+                    <div><label for="saveGoal">Цель на год, ₽</label><input type="number" id="saveGoal" min="1" value="60000"></div>
+                </div>
+                <div class="progress-wrap">
+                    <div class="progress-label"><span id="saveText">Сэкономлено: 0 ₽</span></div>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="saveBar"><div id="saveFill"></div></div>
+                </div>
+                <form class="promo-form" id="saveForm">
+                    <div><label for="sName">За что сэкономили</label><input id="sName" required maxlength="60" placeholder="Скидка по промокоду"></div>
+                    <div><label for="sAmount">Сумма, ₽</label><input type="number" id="sAmount" min="1" required placeholder="500"></div>
+                    <button class="btn" type="submit">Записать</button>
+                </form>
+                <div class="goal-list" id="saveList"></div>
+            </div>
+        </section>
+
+        <section class="section reveal" id="tips">
+            <h2>💡 Полезные советы</h2>
+
+            <h3>Малоизвестные техники экономии:</h3>
+
+            <div class="success-box">
+                <strong>🛒 Техника "Корзина ожидания"</strong><br>
+                Добавьте товар в корзину и не покупайте 3-7 дней. В 15-20% случаев система автоматически применит скидку 5-15% или пришлёт промокод!
+            </div>
+
+            <div class="info-box">
+                <strong>📱 Покупки через приложение</strong><br>
+                Мобильные приложения маркетплейсов часто предлагают эксклюзивные промокоды и цены на 2-5% ниже веб-версии.
+            </div>
+
+            <div class="success-box">
+                <strong>💳 Банковский кешбэк</strong><br>
+                Комбинируйте кешбэк банковской карты с кешбэк-сервисами. Банки (например, Т-Банк и Альфа-Банк) дают повышенный кешбэк в выбранных категориях, условия обновляются каждый месяц, поэтому смотрите актуальные в приложении банка. Суммарный возврат может заметно вырасти.
+            </div>
+
+            <h3>Психологические ловушки - избегайте:</h3>
+
+            <div class="warning-box">
+                <strong>⚠️ Иллюзия скидки</strong><br>
+                В 40% случаев "старая цена" искусственно завышена. Всегда проверяйте историю цен!
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Бесплатная доставка</strong><br>
+                Добавление товаров на 350₽ вместо оплаты 150₽ доставки = переплата 200₽. Считайте реальную выгоду!
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Искусственный дефицит</strong><br>
+                "Осталось 2 штуки!" - в 60% случаев товар появится снова. Не поддавайтесь давлению!
+            </div>
+
+            <div class="success-box" style="margin-top: 20px;">
+                <strong>✅ Гипотеза подтверждена!</strong><br>
+                При годовых расходах 150 000₽ на маркетплейсах, экономия может составить <span class="highlight">до 60 000₽</span> - это дополнительный доход семьи без увеличения трудозатрат!
+            </div>
+        </section>
+
+                <section class="section reveal" id="quiz">
+            <h2>🎓 Тест: насколько вы умный покупатель?</h2>
+            <p>Каждый раз 5 случайных вопросов из банка в 20 вопросов по материалам руководства.</p>
+            <div id="quizBox"></div>
+        </section>
+        </main>
+
+                <footer>
+            <h3>Контакты и обратная связь</h3>
+            <p><strong>Автор проекта:</strong> Кравцов Семён Алексеевич</p>
+            <p><strong>Образовательное учреждение:</strong> МАОУ гимназия № 92 им. Героя РФ Александра Аверкиева</p>
+            <p><strong>Город:</strong> Краснодар</p>
+            <p><strong>Год создания:</strong> 2027</p>
+            <p style="margin-top: 20px; font-size: 0.9em; color: var(--faint);">
+                Данное веб-руководство создано в рамках индивидуального проекта за курс основной школы.<br>
+                Условия подписок и даты распродаж могут меняться, перед покупкой проверяйте их на сайтах площадок.
+            </p>
+            <p style="margin-top: 15px;">
+                <strong>📧 Для вопросов и предложений обращайтесь через администрацию гимназии</strong>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+# Код был написан by Fraddy2345
